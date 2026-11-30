@@ -1,13 +1,15 @@
 /** @odoo-module **/
-import { patch } from "@web/core/utils/patch";
-import { onWillStart } from "@odoo/owl";
-import { PosOrderlineStockAvailability } from "@ff_pos_stock_availability/app/orderline_stock_availability";
-import { useService } from "@web/core/utils/hooks";
+import { Component, onWillStart } from "@odoo/owl";
+import { usePos } from "@point_of_sale/app/hooks/pos_hook";
 import { useTrackedAsync } from "@point_of_sale/app/hooks/hooks";
+import { useService } from "@web/core/utils/hooks";
 
-patch(PosOrderlineStockAvailability.prototype, {
+export class PosOrderlineMinimumCost extends Component {
+    static template = "ff_sale_cost_control.OrderlineMinimumCost";
+    static props = { line: Object };
+
     setup() {
-        super.setup(...arguments);
+        this.pos = usePos();
         this.orm = useService("orm");
         this.costFloorInfo = useTrackedAsync(
             (sessionId, productId, packagingQty) => this.orm.call(
@@ -15,26 +17,21 @@ patch(PosOrderlineStockAvailability.prototype, {
             ),
             { keepLast: true }
         );
-        const loadCostFloor = async () => {
+        onWillStart(async () => {
             const line = this.props.line;
             const factor = line.ff_packaging_qty > 0 ? line.ff_packaging_qty : 1;
             await this.costFloorInfo.call(this.pos.session.id, line.product_id.id, factor);
-        };
-        onWillStart(loadCostFloor);
-    },
+        });
+    }
 
-    get minimumUnitCost() {
-        const line = this.props.line;
-        const product = line.product_id;
-        if (!this.pos.config.ff_pos_cost_guard || !product || product.type === "combo") {
+    get minimumCost() {
+        if (!this.pos.config.ff_pos_cost_guard || this.props.line.product_id.type === "combo") {
             return null;
         }
-        // The server converts company cost to the active POS currency and applies
-        // the selected commercial package factor before returning this value.
         const cost = this.costFloorInfo.result;
         if (!Number.isFinite(cost) || cost < 0) return null;
         const digits = this.pos.currency.decimal_places ?? 2;
-        const minimum = Math.ceil((cost - Number.EPSILON) * 10 ** digits) / 10 ** digits;
-        return this.pos.formatCurrency(minimum);
-    },
-});
+        const roundedUp = Math.ceil((cost - Number.EPSILON) * 10 ** digits) / 10 ** digits;
+        return this.pos.formatCurrency(roundedUp);
+    }
+}

@@ -1,4 +1,7 @@
 # Changelog
+## 20.0.0.11.0
+- Mount the minimum-cost display directly into the standard POS order line so it renders beside live stock availability.
+
 ## 20.0.0.10.0
 - Keep POS unit price and discount edits unrestricted; show the below-cost dialog only when payment is started, with server-side paid-order checks retained.
 - Format each violating line with explicit Arabic labels instead of broken positional translation interpolation.

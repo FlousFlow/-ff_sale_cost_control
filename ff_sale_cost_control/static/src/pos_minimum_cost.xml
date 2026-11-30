@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
-    <t t-name="ff_sale_cost_control.OrderlineMinimumCost"
-       t-inherit="ff_pos_stock_availability.OrderlineStockAvailability"
-       t-inherit-mode="extension">
-        <xpath expr="//small[span[normalize-space()='Available:']]" position="inside">
-            <span t-if="this.minimumUnitCost" class="ms-2">
-                <span>Minimum sale price:</span>
-                <span class="fw-semibold ms-1"><t t-out="this.minimumUnitCost"/></span>
-            </span>
+    <t t-name="ff_sale_cost_control.OrderlineMinimumCost">
+        <small t-if="this.minimumCost" class="text-muted d-block mt-1">
+            <span>Minimum sale price:</span>
+            <span class="fw-semibold ms-1"><t t-out="this.minimumCost"/></span>
+        </small>
+    </t>
+
+    <t t-name="ff_sale_cost_control.OrderlineCostExtension"
+       t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('text-wrap')]" position="inside">
+            <PosOrderlineMinimumCost
+                t-if="this.line.isSelected() and this.props.mode === 'display' and this.line.product_id.product_tmpl_id.is_storable and this.pos.config.ff_pos_cost_guard"
+                line="this.line"/>
         </xpath>
     </t>
 </templates>
