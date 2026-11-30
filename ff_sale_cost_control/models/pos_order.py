@@ -92,8 +92,7 @@ class PosSession(models.Model):
         if not session:
             return False
         session.ensure_one()
-        session.check_access_rights('read')
-        session.check_access_rule('read')
+        session.check_access('read')
         if session.state not in ('opening_control', 'opened', 'closing_control'):
             return False
         if session.company_id not in self.env.companies:
