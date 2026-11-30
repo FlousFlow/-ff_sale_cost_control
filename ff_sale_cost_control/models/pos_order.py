@@ -1,4 +1,6 @@
-from odoo import api, models
+import math
+
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import float_compare
 from .common import unit_cost, raise_violations
@@ -50,6 +52,9 @@ class PosOrder(models.Model):
                     cost = 0.0
                 else:
                     cost = unit_cost(line.product_id, order.company_id, order.currency_id, order.date_order, line.product_uom_id) * qty
+                    packaging_qty = getattr(line, 'ff_packaging_qty', 0.0)
+                    if packaging_qty > 0:
+                        cost *= packaging_qty
                 if revenue < 0 and not line.combo_parent_id:
                     if cost > 0 or line.product_id.type == 'combo':
                         raise ValidationError(self.env._('A product with a cost cannot have a negative selling price: %s', line.product_id.display_name))
@@ -75,3 +80,35 @@ class PosOrder(models.Model):
         if vals.get('state') == 'paid' or set(vals) & {'lines', 'fiscal_position_id', 'pricelist_id'}:
             self.filtered(lambda o: o.state in ('paid', 'done', 'invoiced'))._ff_check_pos_cost()
         return result
+
+
+class PosSession(models.Model):
+    _inherit = 'pos.session'
+
+    @api.model
+    def ff_get_product_cost_floor(self, session_id, product_id, packaging_qty=1.0):
+        """Return the selected POS line's unit cost in the POS currency."""
+        session = self.browse(int(session_id)).exists()
+        if not session:
+            return False
+        session.ensure_one()
+        session.check_access_rights('read')
+        session.check_access_rule('read')
+        if session.state not in ('opening_control', 'opened', 'closing_control'):
+            return False
+        if session.company_id not in self.env.companies:
+            return False
+        try:
+            factor = float(packaging_qty)
+        except (TypeError, ValueError):
+            return False
+        if not math.isfinite(factor) or factor <= 0:
+            return False
+        product = self.env['product.product'].browse(int(product_id)).exists()
+        if not product:
+            return False
+        product.ensure_one()
+        if product.company_id and product.company_id != session.company_id:
+            return False
+        return unit_cost(product, session.company_id, session.config_id.currency_id,
+                         fields.Date.context_today(session)) * factor

@@ -1,4 +1,10 @@
 # Changelog
+## 20.0.0.10.0
+- Keep POS unit price and discount edits unrestricted; show the below-cost dialog only when payment is started, with server-side paid-order checks retained.
+- Format each violating line with explicit Arabic labels instead of broken positional translation interpolation.
+- Show the rounded-up cost floor next to the selected line's stock availability, including configured commercial packaging quantity.
+- Include packaging quantity in browser-side and server-side POS cost calculations.
+
 ## 20.0.0.9.0 — Initial beta
 - Company-level Sales and POS guards, net-cost evaluation and minimum price messages.
 - Native Sales confirmation/edit and POS checkout/server hooks.

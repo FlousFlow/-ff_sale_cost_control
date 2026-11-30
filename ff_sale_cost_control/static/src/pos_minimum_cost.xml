@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ff_sale_cost_control.OrderlineMinimumCost"
+       t-inherit="ff_pos_stock_availability.OrderlineStockAvailability"
+       t-inherit-mode="extension">
+        <xpath expr="//small[span[normalize-space()='Available:']]" position="inside">
+            <span t-if="this.minimumUnitCost" class="ms-2">
+                <span>Minimum sale price:</span>
+                <span class="fw-semibold ms-1"><t t-out="this.minimumUnitCost"/></span>
+            </span>
+        </xpath>
+    </t>
+</templates>

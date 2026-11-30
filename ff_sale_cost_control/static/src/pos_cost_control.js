@@ -3,8 +3,7 @@ import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { PosStore } from "@point_of_sale/app/services/pos_store";
-import { OrderSummary } from "@point_of_sale/app/screens/product_screen/order_summary/order_summary";
-import { evaluateGroups } from "./cost_policy";
+import { evaluateGroups, packagedUnitCost } from "./cost_policy";
 
 function orderViolation(pos, order) {
     if (!pos.config.ff_pos_cost_guard || !order) return null;
@@ -24,7 +23,8 @@ function orderViolation(pos, order) {
             }
             if (!qty) continue;
             const parent = line.combo_parent_id || line;
-            const cost = product.type === "combo" ? 0 : product.standard_price * qty;
+            const packagingQty = line.ff_packaging_qty > 0 ? line.ff_packaging_qty : 1;
+            const cost = product.type === "combo" ? 0 : packagedUnitCost(product.standard_price, packagingQty) * qty;
             const revenue = line.priceExcl;
             if (!Number.isFinite(cost) || !Number.isFinite(revenue)) throw new Error("Missing cost data");
             if (line.combo_parent_id && (parent.product_id.type !== "combo" || !line.combo_item_id)) {
@@ -35,7 +35,7 @@ function orderViolation(pos, order) {
             }
             if (revenue < 0 && !line.combo_parent_id) {
                 if (cost > 0 || product.type === "combo") {
-                    return _t("A product with a cost cannot have a negative selling price: %s", product.display_name);
+                    return `${_t("A product with a cost cannot have a negative selling price:")} ${product.display_name}`;
                 }
                 reduction -= revenue;
                 continue;
@@ -52,10 +52,10 @@ function orderViolation(pos, order) {
         // Round the displayed minimum upwards at the configured unit-price precision.
         const dp = pos.models["decimal.precision"].find(p => p.name === "Product Price");
         const digits = Math.min(12, Math.max(dp?.digits ?? 2, order.currency.decimal_places ?? 2));
-        const fmt = n => n.toFixed(digits) + " " + order.currency.name;
+        const fmt = n => `${n.toFixed(digits)} ${order.currency.name}`;
         const minimum = n => fmt(Math.ceil((n - Number.EPSILON) * 10 ** digits) / 10 ** digits);
         return [_t("Cannot sell below cost. Correct the following lines (after discounts, excluding taxes):"),
-            ...violations.map(row => _t("%s — Net unit price: %s; Minimum net unit price: %s", row.label, fmt(row.netUnit), minimum(row.minimumUnit)))].join("\n");
+            ...violations.map(row => `${row.label} — ${_t("Net unit price")}: ${fmt(row.netUnit)}; ${_t("Minimum net unit price")}: ${minimum(row.minimumUnit)}`)].join("\n");
     } catch {
         return _t("Cannot validate the order cost. Check its prices and quantities.");
     }
@@ -84,36 +84,5 @@ patch(PosStore.prototype, {
     async validateOrderFast() {
         if (block(this, this.getOrder())) return;
         return super.validateOrderFast(...arguments);
-    },
-    async setDiscountFromUI(line, val) {
-        if (!this.config.ff_pos_cost_guard) return super.setDiscountFromUI(...arguments);
-        const lines = [line, ...line.combo_line_ids];
-        const previous = lines.map(l => [l, l.discount]);
-        const result = await super.setDiscountFromUI(...arguments);
-        if (block(this, line.order_id, false)) {
-            for (const [l, discount] of previous) l.setDiscount(discount);
-        }
-        return result;
-    },
-    async addLineToOrder(vals, order, opts = {}, configure = true) {
-        const result = await super.addLineToOrder(...arguments);
-        // Keep native merges/configurators intact: an invalid draft is highlighted,
-        // and all standard checkout entry points are blocked until corrected.
-        if (result) block(this, order, false);
-        return result;
-    },
-});
-
-patch(OrderSummary.prototype, {
-    async setLinePrice(line, price) {
-        if (!this.pos.config.ff_pos_cost_guard) return super.setLinePrice(...arguments);
-        const previous = { price: line.price_unit, type: line.price_type, qty: line.qty };
-        const result = await super.setLinePrice(...arguments);
-        if (block(this.pos, line.order_id, false)) {
-            if (line.qty !== previous.qty) line.setQuantity(previous.qty, true);
-            line.setUnitPrice(previous.price);
-            line.price_type = previous.type;
-        }
-        return result;
     },
 });

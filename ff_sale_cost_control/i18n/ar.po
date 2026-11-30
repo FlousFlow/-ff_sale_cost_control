@@ -92,8 +92,26 @@ msgstr "كمية المرتجع تتجاوز الكمية المباعة الأ�
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
 #. odoo-javascript
-msgid "%s — Net unit price: %s; Minimum net unit price: %s"
-msgstr "%s — صافي سعر الوحدة: %s؛ الحد الأدنى لصافي سعر الوحدة: %s"
+msgid "Net unit price"
+msgstr "صافي سعر الوحدة"
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "Minimum net unit price"
+msgstr "الحد الأدنى لصافي سعر الوحدة"
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "A product with a cost cannot have a negative selling price:"
+msgstr "لا يمكن أن يكون سعر بيع منتج له تكلفة سالبًا:"
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/static/src/pos_minimum_cost.xml:0
+#. odoo-javascript
+msgid "Minimum sale price:"
+msgstr "أقل سعر بيع:"
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0

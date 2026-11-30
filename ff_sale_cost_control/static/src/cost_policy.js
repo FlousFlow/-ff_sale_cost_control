@@ -17,3 +17,10 @@ export function evaluateGroups(groups, reduction, round) {
     }
     return result;
 }
+
+export function packagedUnitCost(unitCost, packagingQty = 1) {
+    if (!Number.isFinite(unitCost) || unitCost < 0 || !Number.isFinite(packagingQty) || packagingQty <= 0) {
+        throw new Error("Invalid packaged cost inputs");
+    }
+    return unitCost * packagingQty;
+}
