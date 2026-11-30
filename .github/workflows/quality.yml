@@ -1,0 +1,86 @@
+name: Odoo 20 Quality Gates
+on:
+  push:
+    branches: ['20.0']
+  pull_request:
+    branches: ['20.0']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Python, XML and JavaScript
+        run: |
+          python -m compileall -q ff_sale_cost_control
+          python -c "from pathlib import Path; import xml.etree.ElementTree as ET; [ET.parse(p) for p in Path('ff_sale_cost_control').rglob('*.xml')]"
+          node --input-type=module --check < ff_sale_cost_control/static/src/cost_policy.js
+          node --input-type=module --check < ff_sale_cost_control/static/src/pos_cost_control.js
+          python ff_sale_cost_control/tests/check_policy.py
+          node ff_sale_cost_control/tests/check_policy.mjs
+      - name: Verify translation syntax
+        run: |
+          python -m pip install polib==1.1.1
+          python -c "import polib; p=polib.pofile('ff_sale_cost_control/i18n/ar.po'); t=polib.pofile('ff_sale_cost_control/i18n/ff_sale_cost_control.pot'); assert {e.msgid for e in p} == {e.msgid for e in t}; assert all(e.msgstr for e in p)"
+  integration:
+    needs: static
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: ff_cost_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U odoo -d ff_cost_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch Odoo Community
+        run: |
+          git clone --depth 1 --single-branch --branch 20.0 https://github.com/odoo/odoo.git "$RUNNER_TEMP/odoo"
+          git -C "$RUNNER_TEMP/odoo" rev-parse HEAD
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libldap2-dev libsasl2-dev libpq-dev libxml2-dev libxslt1-dev libjpeg-dev zlib1g-dev libffi-dev build-essential
+          python -m pip install -r "$RUNNER_TEMP/odoo/requirements.txt"
+      - name: Install and test
+        run: |
+          set -o pipefail
+          python "$RUNNER_TEMP/odoo/odoo-bin" --db_host=127.0.0.1 --db_port=5432 --db_user=odoo --db_password=ci_only -d ff_cost_ci --addons-path="$RUNNER_TEMP/odoo/addons,$GITHUB_WORKSPACE" -i ff_sale_cost_control --without-demo=all --test-enable --test-tags=/ff_sale_cost_control --stop-after-init --no-http 2>&1 | tee "$RUNNER_TEMP/odoo-install.log"
+          grep -E '0 failed, 0 error' "$RUNNER_TEMP/odoo-install.log"
+          grep -F 'test_below_cost' "$RUNNER_TEMP/odoo-install.log"
+      - name: Upgrade
+        run: |
+          set -o pipefail
+          python "$RUNNER_TEMP/odoo/odoo-bin" --db_host=127.0.0.1 --db_port=5432 --db_user=odoo --db_password=ci_only -d ff_cost_ci --addons-path="$RUNNER_TEMP/odoo/addons,$GITHUB_WORKSPACE" -u ff_sale_cost_control --stop-after-init --no-http 2>&1 | tee "$RUNNER_TEMP/odoo-upgrade.log"
+      - name: Save logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odoo-20-cost-control-logs
+          path: |
+            ${{ runner.temp }}/odoo-install.log
+            ${{ runner.temp }}/odoo-upgrade.log
+          if-no-files-found: ignore
