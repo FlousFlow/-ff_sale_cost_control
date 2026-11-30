@@ -3,6 +3,7 @@ import { Component, onWillStart } from "@odoo/owl";
 import { usePos } from "@point_of_sale/app/hooks/pos_hook";
 import { useTrackedAsync } from "@point_of_sale/app/hooks/hooks";
 import { useService } from "@web/core/utils/hooks";
+import { Orderline } from "@point_of_sale/app/components/orderline/orderline";
 
 export class PosOrderlineMinimumCost extends Component {
     static template = "ff_sale_cost_control.OrderlineMinimumCost";
@@ -35,3 +36,10 @@ export class PosOrderlineMinimumCost extends Component {
         return this.pos.formatCurrency(roundedUp);
     }
 }
+
+patch(Orderline, {
+    components: {
+        ...Orderline.components,
+        PosOrderlineMinimumCost,
+    },
+});

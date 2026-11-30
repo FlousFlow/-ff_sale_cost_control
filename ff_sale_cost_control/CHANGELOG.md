@@ -1,4 +1,7 @@
 # Changelog
+## 20.0.0.12.0
+- Register the minimum-cost OWL component with the standard POS order-line component registry.
+
 ## 20.0.0.11.0
 - Mount the minimum-cost display directly into the standard POS order line so it renders beside live stock availability.
 
