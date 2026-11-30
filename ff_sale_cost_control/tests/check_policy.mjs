@@ -1,0 +1,15 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const source = readFileSync(new URL('../static/src/cost_policy.js', import.meta.url), 'utf8');
+const { evaluateGroups } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+const round = n => Math.round(n * 100) / 100;
+const row = (revenue, cost=100, quantity=1) => ({ label:'Test', revenue, cost, quantity });
+assert.equal(evaluateGroups([row(100)], 0, round).length, 0);
+assert.equal(evaluateGroups([row(90)], 0, round)[0].minimumUnit, 100);
+assert.equal(evaluateGroups([row(150),row(120)],60,round).length,1);
+assert.equal(evaluateGroups([row(90),row(500)],0,round).length,1);
+assert.equal(evaluateGroups([row(180,200,2)],0,round)[0].minimumUnit,100);
+assert.throws(()=>evaluateGroups([],1,round));
+assert.throws(()=>evaluateGroups([row(NaN)],0,round));
+assert.equal(evaluateGroups([row(0,0)],0,round).length,0);
+console.log('8 JavaScript policy checks passed');
