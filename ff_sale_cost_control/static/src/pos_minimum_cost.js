@@ -4,6 +4,7 @@ import { usePos } from "@point_of_sale/app/hooks/pos_hook";
 import { useTrackedAsync } from "@point_of_sale/app/hooks/hooks";
 import { useService } from "@web/core/utils/hooks";
 import { Orderline } from "@point_of_sale/app/components/orderline/orderline";
+import { patch } from "@web/core/utils/patch";
 
 export class PosOrderlineMinimumCost extends Component {
     static template = "ff_sale_cost_control.OrderlineMinimumCost";

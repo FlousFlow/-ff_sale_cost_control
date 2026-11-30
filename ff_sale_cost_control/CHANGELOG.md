@@ -1,3 +1,6 @@
+## 20.0.0.13.0
+- Import the OWL patch helper so the POS minimum-cost component loads correctly.
+
 # Changelog
 ## 20.0.0.12.0
 - Register the minimum-cost OWL component with the standard POS order-line component registry.
