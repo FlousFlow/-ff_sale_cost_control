@@ -3,6 +3,7 @@ import { Component, onWillStart } from "@odoo/owl";
 import { usePos } from "@point_of_sale/app/hooks/pos_hook";
 import { useTrackedAsync } from "@point_of_sale/app/hooks/hooks";
 import { useService } from "@web/core/utils/hooks";
+import { _t } from "@web/core/l10n/translation";
 import { Orderline } from "@point_of_sale/app/components/orderline/orderline";
 import { patch } from "@web/core/utils/patch";
 
@@ -24,6 +25,10 @@ export class PosOrderlineMinimumCost extends Component {
             const factor = line.ff_packaging_qty > 0 ? line.ff_packaging_qty : 1;
             await this.costFloorInfo.call(this.pos.session.id, line.product_id.id, factor);
         });
+    }
+
+    get minimumLabel() {
+        return _t("Minimum sale price:");
     }
 
     get minimumCost() {

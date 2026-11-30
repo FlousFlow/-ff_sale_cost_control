@@ -2,7 +2,7 @@
 <templates id="template" xml:space="preserve">
     <t t-name="ff_sale_cost_control.OrderlineMinimumCost">
         <small t-if="this.minimumCost" class="text-muted d-block mt-1">
-            <span>Minimum sale price:</span>
+            <span t-translation="off"><t t-out="this.minimumLabel"/></span>
             <span class="fw-semibold ms-1"><t t-out="this.minimumCost"/></span>
         </small>
     </t>

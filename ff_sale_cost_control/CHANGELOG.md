@@ -1,3 +1,6 @@
+## 20.0.0.15.0
+- Resolve the Arabic minimum-price caption at component render time instead of compiling it as template text.
+
 ## 20.0.0.14.0
 - Evaluate the POS configuration guard inside the child component, where the POS store is available.
 
