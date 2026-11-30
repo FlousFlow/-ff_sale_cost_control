@@ -11,7 +11,7 @@
        t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
         <xpath expr="//span[hasclass('text-wrap')]" position="inside">
             <PosOrderlineMinimumCost
-                t-if="this.line.isSelected() and this.props.mode === 'display' and this.line.product_id.product_tmpl_id.is_storable and this.pos.config.ff_pos_cost_guard"
+                t-if="this.line.isSelected() and this.props.mode === 'display' and this.line.product_id.product_tmpl_id.is_storable"
                 line="this.line"/>
         </xpath>
     </t>

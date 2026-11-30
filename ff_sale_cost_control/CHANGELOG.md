@@ -1,3 +1,6 @@
+## 20.0.0.14.0
+- Evaluate the POS configuration guard inside the child component, where the POS store is available.
+
 ## 20.0.0.13.0
 - Import the OWL patch helper so the POS minimum-cost component loads correctly.
 
