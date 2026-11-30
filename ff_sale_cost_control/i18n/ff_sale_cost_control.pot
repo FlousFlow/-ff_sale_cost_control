@@ -1,0 +1,101 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ff_sale_cost_control
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: ff_sale_cost_control
+#: model:ir.model.fields,field_description:ff_sale_cost_control.field_res_company__ff_sale_cost_guard
+#: model:ir.model.fields,field_description:ff_sale_cost_control.field_res_config_settings__ff_sale_cost_guard
+#: code:addons/ff_sale_cost_control/models/res_company.py:0
+#: model_terms:ir.ui.view,arch_db:ff_sale_cost_control.res_config_settings_view_cost_guard
+msgid "Prevent Sales below cost"
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: model:ir.model.fields,field_description:ff_sale_cost_control.field_res_company__ff_pos_cost_guard
+#: model:ir.model.fields,field_description:ff_sale_cost_control.field_res_config_settings__ff_pos_cost_guard
+#: model:ir.model.fields,field_description:ff_sale_cost_control.field_pos_config__ff_pos_cost_guard
+#: code:addons/ff_sale_cost_control/models/res_company.py:0
+#: model_terms:ir.ui.view,arch_db:ff_sale_cost_control.res_config_settings_view_cost_guard
+msgid "Prevent POS sales below cost"
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: model_terms:ir.ui.view,arch_db:ff_sale_cost_control.res_config_settings_view_cost_guard
+msgid "Block payment and server validation if the net selling price is below the product cost."
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: model_terms:ir.ui.view,arch_db:ff_sale_cost_control.res_config_settings_view_cost_guard
+msgid "Block confirmation of quotations and price changes to confirmed sales orders below cost."
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/models/common.py:0
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "Cannot validate the order cost. Check its prices and quantities."
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/models/common.py:0
+msgid "%(product)s — Net unit price: %(net)s %(currency)s; Minimum net unit price: %(minimum)s %(currency)s"
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/models/common.py:0
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "Cannot sell below cost. Correct the following lines (after discounts, excluding taxes):"
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/models/sale_order.py:0
+msgid "Negative sale quantities are not supported by cost control. Use the standard return or credit note workflow."
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/models/pos_order.py:0
+#: code:addons/ff_sale_cost_control/models/sale_order.py:0
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "Cannot validate the cost of an incomplete combo."
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/models/pos_order.py:0
+#: code:addons/ff_sale_cost_control/models/sale_order.py:0
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "A product with a cost cannot have a negative selling price: %s"
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/models/pos_order.py:0
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "Refunds must reference the original paid sale with the same product, price and discount."
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/models/pos_order.py:0
+msgid "The refund exceeds the original sold quantity."
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "%s — Net unit price: %s; Minimum net unit price: %s"
+msgstr ""
+
+#. module: ff_sale_cost_control
+#: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-javascript
+msgid "Minimum Sale Price"
+msgstr ""
