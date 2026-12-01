@@ -25,6 +25,15 @@ class TestSaleCost(TransactionCase):
     def test_equal_cost(self):
         self.order(100).action_confirm()
 
+    def test_minimum_sale_price_is_visible_as_cost_floor(self):
+        order = self.order(150)
+        self.assertEqual(order.order_line.ff_minimum_sale_price, 100.0)
+
+    def test_minimum_sale_price_hides_when_guard_is_disabled(self):
+        order = self.order(150)
+        self.company.ff_sale_cost_guard = False
+        self.assertEqual(order.order_line.ff_minimum_sale_price, 0.0)
+
     def test_discount(self):
         with self.assertRaises(ValidationError), self.cr.savepoint():
             self.order(150, 40).action_confirm()

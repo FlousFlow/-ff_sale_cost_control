@@ -43,24 +43,28 @@ msgstr "منع تأكيد عروض الأسعار وتعديل أسعار أوا
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/common.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "Cannot validate the order cost. Check its prices and quantities."
 msgstr "تعذر التحقق من تكلفة الطلب. راجع الأسعار والكميات."
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/common.py:0
+#. odoo-python
 msgid "%(product)s — Net unit price: %(net)s %(currency)s; Minimum net unit price: %(minimum)s %(currency)s"
 msgstr "%(product)s — صافي سعر الوحدة: %(net)s %(currency)s؛ الحد الأدنى لصافي سعر الوحدة: %(minimum)s %(currency)s"
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/common.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "Cannot sell below cost. Correct the following lines (after discounts, excluding taxes):"
 msgstr "لا يمكن البيع بأقل من التكلفة. صحح البنود التالية (بعد الخصومات وقبل الضرائب):"
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/sale_order.py:0
+#. odoo-python
 msgid "Negative sale quantities are not supported by cost control. Use the standard return or credit note workflow."
 msgstr "الكميات السالبة في المبيعات غير مدعومة في الرقابة على التكلفة. استخدم إجراء المرتجع أو الإشعار الدائن القياسي."
 
@@ -68,6 +72,7 @@ msgstr "الكميات السالبة في المبيعات غير مدعومة 
 #: code:addons/ff_sale_cost_control/models/pos_order.py:0
 #: code:addons/ff_sale_cost_control/models/sale_order.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "Cannot validate the cost of an incomplete combo."
 msgstr "تعذر التحقق من تكلفة مجموعة منتجات غير مكتملة."
@@ -76,6 +81,7 @@ msgstr "تعذر التحقق من تكلفة مجموعة منتجات غير �
 #: code:addons/ff_sale_cost_control/models/pos_order.py:0
 #: code:addons/ff_sale_cost_control/models/sale_order.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "A product with a cost cannot have a negative selling price: %s"
 msgstr "لا يمكن أن يكون سعر بيع منتج له تكلفة سالبًا: %s"
@@ -83,12 +89,14 @@ msgstr "لا يمكن أن يكون سعر بيع منتج له تكلفة سا�
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/pos_order.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "Refunds must reference the original paid sale with the same product, price and discount."
 msgstr "يجب أن يرتبط المرتجع بعملية البيع الأصلية المدفوعة بنفس المنتج والسعر والخصم."
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/pos_order.py:0
+#. odoo-python
 msgid "The refund exceeds the original sold quantity."
 msgstr "كمية المرتجع تتجاوز الكمية المباعة الأصلية."
 
@@ -117,7 +125,8 @@ msgid "Minimum sale price:"
 msgstr "أقل سعر بيع:"
 
 #. module: ff_sale_cost_control
+#: model:ir.model.fields,field_description:ff_sale_cost_control.field_sale_order_line__ff_minimum_sale_price
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
 #. odoo-javascript
 msgid "Minimum Sale Price"
-msgstr "الحد الأدنى لسعر البيع"
+msgstr "أقل سعر بيع"

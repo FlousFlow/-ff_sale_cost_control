@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sale_order_view_form_cost_floor" model="ir.ui.view">
+        <field name="name">sale.order.form.cost.floor</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/column[@name='price_unit']" position="after">
+                <field name="ff_minimum_sale_price"
+                       optional="show"
+                       invisible="display_type or not ff_minimum_sale_price"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

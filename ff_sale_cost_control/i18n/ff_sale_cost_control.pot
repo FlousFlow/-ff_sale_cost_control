@@ -39,24 +39,28 @@ msgstr ""
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/common.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "Cannot validate the order cost. Check its prices and quantities."
 msgstr ""
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/common.py:0
+#. odoo-python
 msgid "%(product)s — Net unit price: %(net)s %(currency)s; Minimum net unit price: %(minimum)s %(currency)s"
 msgstr ""
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/common.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "Cannot sell below cost. Correct the following lines (after discounts, excluding taxes):"
 msgstr ""
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/sale_order.py:0
+#. odoo-python
 msgid "Negative sale quantities are not supported by cost control. Use the standard return or credit note workflow."
 msgstr ""
 
@@ -64,6 +68,7 @@ msgstr ""
 #: code:addons/ff_sale_cost_control/models/pos_order.py:0
 #: code:addons/ff_sale_cost_control/models/sale_order.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "Cannot validate the cost of an incomplete combo."
 msgstr ""
@@ -72,6 +77,7 @@ msgstr ""
 #: code:addons/ff_sale_cost_control/models/pos_order.py:0
 #: code:addons/ff_sale_cost_control/models/sale_order.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "A product with a cost cannot have a negative selling price: %s"
 msgstr ""
@@ -79,12 +85,14 @@ msgstr ""
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/pos_order.py:0
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
+#. odoo-python
 #. odoo-javascript
 msgid "Refunds must reference the original paid sale with the same product, price and discount."
 msgstr ""
 
 #. module: ff_sale_cost_control
 #: code:addons/ff_sale_cost_control/models/pos_order.py:0
+#. odoo-python
 msgid "The refund exceeds the original sold quantity."
 msgstr ""
 
@@ -95,6 +103,7 @@ msgid "%s — Net unit price: %s; Minimum net unit price: %s"
 msgstr ""
 
 #. module: ff_sale_cost_control
+#: model:ir.model.fields,field_description:ff_sale_cost_control.field_sale_order_line__ff_minimum_sale_price
 #: code:addons/ff_sale_cost_control/static/src/pos_cost_control.js:0
 #. odoo-javascript
 msgid "Minimum Sale Price"

@@ -1,5 +1,6 @@
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import float_round
 from .common import unit_cost, raise_violations
 
 
@@ -66,6 +67,36 @@ class SaleOrder(models.Model):
 
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
+
+    ff_minimum_sale_price = fields.Monetary(
+        string='Minimum Sale Price',
+        currency_field='currency_id',
+        compute='_compute_ff_minimum_sale_price',
+    )
+
+    @api.depends(
+        'product_id', 'product_uom_id', 'display_type', 'company_id', 'currency_id',
+        'order_id.date_order', 'order_id.company_id.ff_sale_cost_guard',
+    )
+    def _compute_ff_minimum_sale_price(self):
+        for line in self:
+            if (line.display_type or not line.product_id or not line.company_id
+                    or not line.company_id.ff_sale_cost_guard):
+                line.ff_minimum_sale_price = 0.0
+                continue
+            date = line.order_id.date_order or fields.Date.context_today(line)
+            cost = unit_cost(
+                line.product_id,
+                line.company_id,
+                line.currency_id,
+                date,
+                line.product_uom_id,
+            )
+            line.ff_minimum_sale_price = float_round(
+                cost,
+                precision_rounding=line.currency_id.rounding,
+                rounding_method='UP',
+            )
 
     @api.model_create_multi
     def create(self, vals_list):
