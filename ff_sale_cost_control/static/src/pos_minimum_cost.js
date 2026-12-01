@@ -1,5 +1,5 @@
 /** @odoo-module **/
-import { Component, onWillStart } from "@odoo/owl";
+import { Component, onWillStart, t, useProps } from "@odoo/owl";
 import { usePos } from "@point_of_sale/app/hooks/pos_hook";
 import { useTrackedAsync } from "@point_of_sale/app/hooks/hooks";
 import { useService } from "@web/core/utils/hooks";
@@ -9,7 +9,7 @@ import { patch } from "@web/core/utils/patch";
 
 export class PosOrderlineMinimumCost extends Component {
     static template = "ff_sale_cost_control.OrderlineMinimumCost";
-    static props = { line: Object };
+    props = useProps({ line: t.object() });
 
     setup() {
         this.pos = usePos();

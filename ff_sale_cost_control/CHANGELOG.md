@@ -1,3 +1,6 @@
+## 20.0.0.16.0
+- Declare the POS child-component props with Owl 3 useProps, matching Odoo 20 component conventions.
+
 ## 20.0.0.15.0
 - Resolve the Arabic minimum-price caption at component render time instead of compiling it as template text.
 
