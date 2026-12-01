@@ -1,3 +1,6 @@
+## 20.0.0.17.0
+- Render the minimum-price label from the active POS language without compiling template translation strings during startup.
+
 ## 20.0.0.16.0
 - Declare the POS child-component props with Owl 3 useProps, matching Odoo 20 component conventions.
 

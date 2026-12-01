@@ -3,7 +3,6 @@ import { Component, onWillStart, t, useProps } from "@odoo/owl";
 import { usePos } from "@point_of_sale/app/hooks/pos_hook";
 import { useTrackedAsync } from "@point_of_sale/app/hooks/hooks";
 import { useService } from "@web/core/utils/hooks";
-import { _t } from "@web/core/l10n/translation";
 import { Orderline } from "@point_of_sale/app/components/orderline/orderline";
 import { patch } from "@web/core/utils/patch";
 
@@ -28,7 +27,8 @@ export class PosOrderlineMinimumCost extends Component {
     }
 
     get minimumLabel() {
-        return _t("Minimum sale price:");
+        const language = this.pos.user?.lang || document.documentElement.lang || "en";
+        return language.startsWith("ar") ? "أقل سعر بيع:" : "Minimum sale price:";
     }
 
     get minimumCost() {
