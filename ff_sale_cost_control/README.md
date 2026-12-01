@@ -1,4 +1,4 @@
-# Sale Price Cost Control — 20.0.0.17.0 (Beta)
+# Sale Price Cost Control — 20.0.0.18.0 (Beta)
 
 Odoo 20 Community addon by Flous Flow. Depends on `sale` and `point_of_sale`. No core modifications. Install on a staging database only until all release gates pass.
 

@@ -7,6 +7,8 @@ import { evaluateGroups, packagedUnitCost } from "./cost_policy";
 
 function orderViolation(pos, order) {
     if (!pos.config.ff_pos_cost_guard || !order) return null;
+    const language = pos.user?.lang || document.documentElement.lang || "en";
+    const isArabic = language.startsWith("ar");
     const groups = new Map();
     let reduction = 0;
     try {
@@ -54,8 +56,13 @@ function orderViolation(pos, order) {
         const digits = Math.min(12, Math.max(dp?.digits ?? 2, order.currency.decimal_places ?? 2));
         const fmt = n => `${n.toFixed(digits)} ${order.currency.name}`;
         const minimum = n => fmt(Math.ceil((n - Number.EPSILON) * 10 ** digits) / 10 ** digits);
-        return [_t("Cannot sell below cost. Correct the following lines (after discounts, excluding taxes):"),
-            ...violations.map(row => `${row.label} — ${_t("Net unit price")}: ${fmt(row.netUnit)}; ${_t("Minimum net unit price")}: ${minimum(row.minimumUnit)}`)].join("\n");
+        const heading = isArabic
+            ? "لا يمكن البيع بأقل من التكلفة. صحح البنود التالية (بعد الخصومات وقبل الضرائب):"
+            : _t("Cannot sell below cost. Correct the following lines (after discounts, excluding taxes):");
+        const netLabel = isArabic ? "صافي سعر الوحدة" : _t("Net unit price");
+        const minimumLabel = isArabic ? "الحد الأدنى لصافي سعر الوحدة" : _t("Minimum net unit price");
+        return [heading,
+            ...violations.map(row => `${row.label} — ${netLabel}: ${fmt(row.netUnit)}؛ ${minimumLabel}: ${minimum(row.minimumUnit)}`)].join("\n");
     } catch {
         return _t("Cannot validate the order cost. Check its prices and quantities.");
     }

@@ -1,7 +1,7 @@
 {
     'name': 'Sale Price Cost Control',
     'summary': 'Prevent sales below product cost in Sales and Point of Sale',
-    'version': '20.0.0.17.0',
+    'version': '20.0.0.18.0',
     'category': 'Sales/Point of Sale',
     'author': 'Flous Flow',
     'website': 'https://flousflow.com',

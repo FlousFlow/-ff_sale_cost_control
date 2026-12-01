@@ -1,3 +1,6 @@
+## 20.0.0.18.0
+- Render the POS below-cost warning labels in Arabic explicitly when the cashier language is Arabic, preventing mixed-direction untranslated labels.
+
 ## 20.0.0.17.0
 - Render the minimum-price label from the active POS language without compiling template translation strings during startup.
 
